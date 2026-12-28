@@ -307,7 +307,7 @@ tr:last-child td { border-bottom: 0; }
 .juit-intro { display: none; }
 .brand-crest {
   flex: none; width: 50px; aspect-ratio: 1;
-  background: url("/juit-intro.png") center/contain no-repeat;
+  background: url("/juit-intro.webp") center/contain no-repeat;
 }
 @media (max-width: 760px) {
   .brand:has(.brand-crest) { gap: 7px; }
@@ -335,7 +335,7 @@ tr:last-child td { border-bottom: 0; }
                crest-handoff 120ms 2650ms ease-in-out reverse both;
   }
   .juit-emblem {
-    --crest: url("/juit-intro.png");
+    --crest: url("/juit-intro.webp");
     position: relative; width: min(72vw, 57vh, 430px); aspect-ratio: 1;
     transform-style: preserve-3d;
     animation: crest-settle 2450ms cubic-bezier(.19,.72,.2,1) both;
