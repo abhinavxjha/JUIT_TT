@@ -23,6 +23,7 @@ const INTRO = `(() => {
     const finish = () => {
       clearTimeout(measure);
       clearTimeout(fallback);
+      document.removeEventListener("animationstart", started);
       document.removeEventListener("animationend", landed);
       window.removeEventListener("resize", align);
       root.style.removeProperty("--crest-end");
@@ -34,8 +35,17 @@ const INTRO = `(() => {
     const landed = (event) => {
       if (event.animationName === "crest-handoff" && event.target.matches(".crest-flight")) finish();
     };
+    // The page can stream in before CSS starts. Count the safety timeout
+    // from the first visible animation so it cannot interrupt the handoff.
+    let fallback = setTimeout(finish, 2980);
+    const started = (event) => {
+      if (event.animationName !== "crest-settle") return;
+      clearTimeout(fallback);
+      fallback = setTimeout(finish, 2980);
+      align();
+    };
+    document.addEventListener("animationstart", started);
     document.addEventListener("animationend", landed);
-    const fallback = setTimeout(finish, 2980);
   } catch {}
 })();`;
 
